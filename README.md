@@ -57,6 +57,16 @@ This project demonstrates how Salesforce can be used to streamline hospital work
 - Asynchronous insurance claim processing.
 - Mock lab-system integration endpoint.
 
+## Project Screenshots
+
+### Hospital Management Dashboard
+
+![Hospital Dashboard](screenshots/hospital-dashboard.png)
+
+### Appointment Management
+
+![Appointment Management](screenshots/appointment-management.png)
+
 ## Technologies Used
 
 - Salesforce Platform
