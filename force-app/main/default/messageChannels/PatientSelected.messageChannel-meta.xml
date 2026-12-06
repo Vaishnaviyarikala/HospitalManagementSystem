@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Shares selected patient information between components</description>
+    <isExposed>true</isExposed>
+    <lightningMessageFields>
+        <fieldName>patientId</fieldName>
+    </lightningMessageFields>
+    <masterLabel>Patient Selected</masterLabel>
+</LightningMessageChannel>

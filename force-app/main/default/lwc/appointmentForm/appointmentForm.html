@@ -1,0 +1,81 @@
+<template>
+    <lightning-card title="Book Appointment" icon-name="standard:event">
+
+        <div class="slds-p-around_medium">
+
+            <!-- Selected Patient -->
+            <p class="slds-m-bottom_medium">
+                <strong>Selected Patient ID:</strong> {patientId}
+            </p>
+
+            <!-- Doctor Selection -->
+            <lightning-record-picker
+                label="Select Doctor"
+                placeholder="Search doctors..."
+                object-api-name="Doctor__c"
+                onchange={handleDoctorChange}>
+            </lightning-record-picker>
+
+            <!-- Doctor Availability -->
+            <template if:true={doctorName}>
+                <p class="slds-m-top_small">
+                    Doctor: {doctorName}
+                </p>
+                <p>
+                    Availability: {doctorAvailability}
+                </p>
+            </template>
+
+            <!-- Appointment Date -->
+            <lightning-input
+                type="date"
+                label="Appointment Date"
+                value={appointmentDate}
+                onchange={handleDate}>
+            </lightning-input>
+
+            <!-- Appointment Time -->
+            <lightning-input
+                type="time"
+                label="Appointment Time"
+                value={appointmentTime}
+                onchange={handleTime}>
+            </lightning-input>
+
+            <!-- Appointment Type -->
+            <lightning-combobox
+                label="Appointment Type"
+                value={appointmentType}
+                options={appointmentTypeOptions}
+                onchange={handleType}>
+            </lightning-combobox>
+
+            <!-- Specialist Details -->
+            <template if:true={isSpecialist}>
+                <lightning-combobox
+                    label="Specialty"
+                    value={specialty}
+                    options={specialtyOptions}
+                    placeholder="Select Specialty"
+                    onchange={handleSpecialty}>
+                </lightning-combobox>
+            </template>
+
+            <!-- Book Button -->
+            <lightning-button
+    label="Book Appointment"
+    variant="brand"
+    onclick={handleSubmit}
+    type="button">
+</lightning-button>
+
+            <!-- Success or Error Message -->
+            <template if:true={message}>
+                <p class="slds-m-top_medium">
+                    {message}
+                </p>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

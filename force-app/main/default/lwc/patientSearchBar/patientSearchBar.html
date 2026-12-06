@@ -1,0 +1,44 @@
+<template>
+    <lightning-card title="Patient Search" icon-name="standard:search">
+        <div class="slds-p-around_medium">
+
+            <lightning-input
+                type="search"
+                label="Search by Patient Name or ID"
+                value={searchKey}
+                onchange={handleSearch}>
+            </lightning-input>
+
+            <template for:each={patients} for:item="patient">
+                <div key={patient.Id} class="slds-box slds-m-top_small">
+
+                    <p><strong>{patient.Name}</strong></p>
+                    <p>Patient ID: {patient.Patient_ID__c}</p>
+
+                    <div class="slds-m-top_small">
+
+                        <lightning-button
+                            label="Select Patient"
+                            variant="brand"
+                            data-id={patient.Id}
+                            onclick={handlePatientSelect}>
+                        </lightning-button>
+
+                        <lightning-button
+                            label="View Patient"
+                            class="slds-m-left_small"
+                            data-id={patient.Id}
+                            onclick={handleViewPatient}>
+                        </lightning-button>
+
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

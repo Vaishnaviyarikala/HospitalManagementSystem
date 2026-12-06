@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Refreshes hospital dashboard after appointment booking</description>
+    <isExposed>true</isExposed>
+    <lightningMessageFields>
+        <fieldName>refresh</fieldName>
+    </lightningMessageFields>
+    <masterLabel>Appointment Refresh</masterLabel>
+</LightningMessageChannel>

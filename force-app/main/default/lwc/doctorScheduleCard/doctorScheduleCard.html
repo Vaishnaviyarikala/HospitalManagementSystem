@@ -1,0 +1,30 @@
+<template>
+    <lightning-card title="Doctor Schedule" icon-name="standard:contact">
+        <div class="slds-p-around_medium">
+
+            <template if:true={appointments.length}>
+                <template for:each={appointments} for:item="appointment">
+                    <div key={appointment.Id}
+                         class="slds-box slds-m-bottom_small"
+                         data-id={appointment.Id}
+                         onclick={handleSelect}>
+
+                        <p><strong>{appointment.Patient__r.Name}</strong></p>
+                        <p>{appointment.Slot__c}</p>
+                        <p>Status: {appointment.Status__c}</p>
+
+                    </div>
+                </template>
+            </template>
+
+            <template if:false={appointments.length}>
+                <p>No appointments found for this doctor and date.</p>
+            </template>
+
+            <template if:true={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

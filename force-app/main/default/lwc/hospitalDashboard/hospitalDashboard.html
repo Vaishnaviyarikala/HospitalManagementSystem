@@ -1,0 +1,175 @@
+<template>
+    <lightning-card title="Hospital Dashboard" icon-name="standard:dashboard">
+
+        <div class="slds-p-around_medium">
+
+            <!-- Dashboard Metrics -->
+            <div class="slds-grid slds-wrap">
+
+                <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+                    <div class="slds-box">
+                        <h2>Total Patients</h2>
+                        <p class="slds-text-heading_large">{totalPatients}</p>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+                    <div class="slds-box">
+                        <h2>Total Doctors</h2>
+                        <p class="slds-text-heading_large">{totalDoctors}</p>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+                    <div class="slds-box">
+                        <h2>Total Appointments</h2>
+                        <p class="slds-text-heading_large">{totalAppointments}</p>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+                    <div class="slds-box">
+                        <h2>Total Revenue</h2>
+                        <p class="slds-text-heading_large">₹{totalRevenue}</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Today's Appointment Statistics -->
+            <div class="slds-grid slds-wrap slds-m-top_medium">
+
+                <div class="slds-col slds-size_1-of-3 slds-p-around_small">
+                    <div class="slds-box">
+                        <h2>Today's Appointments</h2>
+                        <p class="slds-text-heading_large">{todayAppointments}</p>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-3 slds-p-around_small">
+                    <div class="slds-box">
+                        <h2>Completed Today</h2>
+                        <p class="slds-text-heading_large">{todayCompleted}</p>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-3 slds-p-around_small">
+                    <div class="slds-box">
+                        <h2>Pending Today</h2>
+                        <p class="slds-text-heading_large">{todayPending}</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Doctor Selection -->
+            <div class="slds-m-top_large">
+                <lightning-record-picker
+                    label="Select Doctor"
+                    placeholder="Search doctors..."
+                    object-api-name="Doctor__c"
+                    onchange={handleDoctorChange}>
+                </lightning-record-picker>
+            </div>
+
+            <!-- Date Selection -->
+            <lightning-input
+                type="date"
+                label="Select Date"
+                value={selectedDate}
+                onchange={handleDateChange}>
+            </lightning-input>
+
+            <!-- Doctor Schedule -->
+            <template if:true={doctorId}>
+                <c-doctor-schedule-card
+                    doctor-id={doctorId}
+                    selected-date={selectedDate}
+                    onappointmentselected={handleAppointmentSelected}>
+                </c-doctor-schedule-card>
+            </template>
+
+            <!-- Department Summary -->
+            <div class="slds-m-top_large">
+
+                <h2 class="slds-text-heading_medium slds-m-bottom_small">
+                    Department-wise Summary
+                </h2>
+
+                <template if:true={departmentSummary.length}>
+
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Department</th>
+                                <th scope="col">Floor</th>
+                                <th scope="col">Bed Count</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <template for:each={departmentSummary} for:item="dept">
+                                <tr key={dept.Id}>
+                                    <td>{dept.Name}</td>
+                                    <td>{dept.Floor__c}</td>
+                                    <td>{dept.Bed_Count__c}</td>
+                                </tr>
+                            </template>
+                        </tbody>
+
+                    </table>
+
+                </template>
+
+                <template if:false={departmentSummary.length}>
+                    <p>No department records found.</p>
+                </template>
+
+            </div>
+
+            <!-- Patient Registration Buttons -->
+            <div class="slds-m-top_large">
+
+                <lightning-button
+                    label="Register New Patient"
+                    variant="brand"
+                    onclick={handleRegisterPatient}>
+                </lightning-button>
+
+                <lightning-button
+                    label="Open Registration Flow"
+                    variant="neutral"
+                    class="slds-m-left_small"
+                    onclick={handleOpenRegistrationFlow}>
+                </lightning-button>
+
+            </div>
+
+            <!-- Inline Patient Registration Flow -->
+            <template if:true={isFlowVisible}>
+                <div class="slds-m-top_large">
+                    <lightning-card title="New Patient Registration">
+
+                        <lightning-flow
+                            flow-api-name="New_Patient_Registration"
+                            onstatuschange={handleFlowStatusChange}>
+                        </lightning-flow>
+
+                    </lightning-card>
+                </div>
+            </template>
+
+            <!-- Appointment Form Child Component -->
+            <div class="slds-m-top_large">
+
+                <c-appointment-form
+                    onappointmentcreated={handleAppointmentCreated}>
+                </c-appointment-form>
+
+            </div>
+
+        </div>
+
+    </lightning-card>
+</template>
