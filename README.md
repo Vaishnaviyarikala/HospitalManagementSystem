@@ -67,6 +67,38 @@ This project demonstrates how Salesforce can be used to streamline hospital work
 
 ![Appointment Management](screenshots/appointment-management.png)
 
+## System Architecture
+
+The Hospital Management System follows a Salesforce-based architecture.
+
+```mermaid
+flowchart TD
+    A[Hospital Users] --> B[Salesforce Lightning UI]
+
+    B --> C[Lightning Web Components]
+    B --> D[Screen Flows and Automation]
+
+    C --> E[Apex Controllers and Services]
+    D --> F[Apex Triggers and Scheduled Jobs]
+
+    E --> G[Salesforce Custom Objects]
+    F --> G
+
+    G --> H[Reports and Dashboards]
+
+    E --> I[REST and SOAP Integrations]
+    I --> J[External Lab and Insurance Systems]
+```
+
+### Architecture Components
+
+- **User Interface:** Salesforce Lightning pages and Lightning Web Components.
+- **Automation:** Salesforce Flows, approval processes, and scheduled jobs.
+- **Business Logic:** Apex classes, triggers, and asynchronous processing.
+- **Data Layer:** Custom objects for patients, doctors, appointments, billing, and medical records.
+- **Integrations:** REST and SOAP services for external system communication.
+- **Analytics:** Salesforce reports and dashboards for hospital operations.
+
 ## Technologies Used
 
 - Salesforce Platform
